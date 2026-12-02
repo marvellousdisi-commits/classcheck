@@ -9,7 +9,7 @@ st.title("🧮 StepCheck")
 st.write("**Show me your working. I'll show you where you went wrong.**")
 
 # ---------- Connect to Claude (key is read from secrets) ----------
-client = anthropic.Anthropic(api_key=st.secrets["ANTHROPIC_API_KEY"])
+client = anthropic.Anthropic()
 
 # ---------- Instructions for Claude (the "tutor brain") ----------
 TUTOR_INSTRUCTIONS = """You are a patient Nigerian maths tutor helping secondary school students prepare for WAEC.
@@ -59,4 +59,4 @@ if st.button("Check my working ✅"):
                 messages=[{"role": "user", "content": content}],
             )
 
-        st.markdown(response.content[0].text)
+        st.markdown("".join(b.text for b in response.content if b.type == "text"))
