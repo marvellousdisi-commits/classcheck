@@ -1,0 +1,6 @@
+streamlit
+anthropic
+pandas
+pillow
+sqlalchemy
+psycopg2-binary
